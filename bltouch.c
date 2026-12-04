@@ -294,8 +294,8 @@ void bltouch_start (void *data)
 void bltouch_init (void)
 {
     static const sys_command_t bltouch_command_list[] = {
-        { "BLRESET", bltouch_reset, {}, { .str = "perform BLTouch probe reset" } },
-        { "BLTEST", bltouch_selftest, {}, { .str = "perform BLTouch probe self-test" } }
+        { "BLRESET", bltouch_reset, { .noargs = On }, { .str = "perform BLTouch probe reset" } },
+        { "BLTEST", bltouch_selftest, { .noargs = On }, { .str = "perform BLTouch probe self-test" } }
      };
 
     static sys_commands_t bltouch_commands = {

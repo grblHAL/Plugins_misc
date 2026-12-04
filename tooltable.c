@@ -439,7 +439,7 @@ static void onReportOptions (bool newopt)
 void tooltable_init (void)
 {
     static const sys_command_t tt_command_list[] = {
-        { "TTLOAD", load_tools, {}, { .str = "(re)load tool table" } }
+        { "TTLOAD", load_tools, { .noargs = On }, { .str = "(re)load tool table" } }
      };
 
     static sys_commands_t tt_commands = {

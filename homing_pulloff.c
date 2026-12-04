@@ -72,8 +72,13 @@ static float get_float (setting_id_t setting)
     return value;
 }
 
+static bool is_axis_setting_available (const setting_detail_t *setting, uint_fast16_t offset)
+{
+    return offset < system_n_axis();
+}
+
 PROGMEM static const setting_detail_t plugin_settings[] = {
-    { Setting_AxisExtended9 , Group_Axis0, "-axis homing switch pull-off distance", "mm", Format_Decimal, "#0.000", NULL, NULL, Setting_IsLegacyFn, set_axis_setting, get_float, NULL, { .subgroups = On, .increment = 1 } }
+    { Setting_AxisExtended9 , Group_Axis0, "-axis homing switch pull-off distance", "mm", Format_Decimal, "#0.000", NULL, NULL, Setting_IsLegacyFn, set_axis_setting, get_float, is_axis_setting_available, { .subgroups = On, .increment = 1 } }
 };
 
 PROGMEM static const setting_descr_t plugin_settings_descr[] = {
