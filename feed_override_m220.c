@@ -52,20 +52,11 @@ static status_code_t mcode_validate (parser_block_t *gc_block)
                 state = Status_GcodeValueOutOfRange;
         }
 
-        if(state == Status_OK && gc_block->words.b) {
-#ifdef B_AXIS
-            if(!isnan(gc_block->values.xyz[B_AXIS]))
-                state = Status_BadNumberFormat;
-#else
-            if(!isnan(gc_block->values.b))
-                state = Status_BadNumberFormat;
-#endif
-        }
+        if(state == Status_OK && gc_block->words.b && !gc_block->no_value_words.b)
+            state = Status_BadNumberFormat;
 
-        if(state == Status_OK && gc_block->words.r) {
-            if(!isnan(gc_block->values.r))
-                state = Status_BadNumberFormat;
-        }
+        if(state == Status_OK && gc_block->words.r && !gc_block->no_value_words.r)
+            state = Status_BadNumberFormat;
 
         gc_block->user_mcode_sync = On;
         gc_block->words.b = gc_block->words.r = gc_block->words.s = Off;
@@ -103,7 +94,7 @@ static void onReportOptions (bool newopt)
     on_report_options(newopt);
 
     if(!newopt)
-        report_plugin("Feed override", "0.03");
+        report_plugin("Feed override", "0.04");
 }
 
 void feed_override_init (void)
